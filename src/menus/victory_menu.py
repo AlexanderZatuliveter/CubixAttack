@@ -70,9 +70,7 @@ class VictoryMenu(BaseMenu):
             for event in events:
                 self._update_custom_events(event)
             self._joysticks_manager.update_joystick_selection(events, self._buttons)
-
-            for button in self._buttons:
-                button.update()
+            self._update_buttons_input()
 
             # Draws
             self._draw_base()

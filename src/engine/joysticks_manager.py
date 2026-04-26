@@ -11,6 +11,7 @@ class JoysticksManager:
 
     def __init__(self):
         self.__current_button_i = -1
+        self.__axis_dir = 0
         self.__joysticks = self.get_joysticks()
 
     def get_joysticks(self) -> list[pygame.joystick.JoystickType]:
@@ -65,3 +66,16 @@ class JoysticksManager:
     def current_first_button(self, buttons: list[Button]) -> None:
         buttons[0].set_current_button()
         self.__current_button_i = 0
+
+    def sync_mouse_hover(self, buttons: list[Button], gx: float, gy: float) -> None:
+        if not buttons:
+            return
+        for i, button in enumerate(buttons):
+            if button.contains_field_point(gx, gy):
+                if self.__current_button_i != i:
+                    if 0 <= self.__current_button_i < len(buttons):
+                        buttons[self.__current_button_i].unset_current_button()
+                    self.__current_button_i = i
+                    buttons[i].set_current_button()
+                return
+

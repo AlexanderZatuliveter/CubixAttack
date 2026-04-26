@@ -35,6 +35,7 @@ class BaseMenu(ABC):
         self._display_manager = DisplayManager()
         self._running = True
         self._buttons: list[Button] = []
+        self._menu_prev_left = False
 
         glEnable(GL_BLEND)
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
@@ -89,6 +90,20 @@ class BaseMenu(ABC):
     @abstractmethod
     def _update_custom_events(self, event: Event) -> None:
         pass
+
+    def _update_buttons_input(self) -> None:
+        w, h = self._screen.get_size()
+        if w <= 0 or h <= 0:
+            return
+        mx, my = pygame.mouse.get_pos()
+        gx = mx * GAME_FIELD_WIDTH / w
+        gy = my * GAME_FIELD_HEIGHT / h
+        left = pygame.mouse.get_pressed(3)[0]
+        self._joysticks_manager.sync_mouse_hover(self._buttons, gx, gy)
+        prev = self._menu_prev_left
+        for button in self._buttons:
+            button.update(gx, gy, left, prev)
+        self._menu_prev_left = left
 
     def _draw_base(self):
         glDisable(GL_DEPTH_TEST)
