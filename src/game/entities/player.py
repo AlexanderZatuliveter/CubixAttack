@@ -311,6 +311,9 @@ class Player:
     def get_scores(self) -> int:
         return self.__scores
 
+    def get_color(self) -> tuple[float, float, float, float]:
+        return self._color
+
     def set_buff(self, buff_type: BuffEnum) -> None:
         if buff_type == BuffEnum.ENDLESS_HEALTH:
             self._is_endless_health = True

@@ -131,7 +131,6 @@ class GameWindow:
             draw_accumulator += frame_time
 
             events = pygame.event.get()
-            keys = pygame.key.get_pressed()
 
             self.update_events(events)
 
@@ -144,16 +143,17 @@ class GameWindow:
                 for player in self.__players:
                     if player.get_scores() >= 25:
                         self.__game_state.current_window = WindowEnum.VICTORY_MENU
-                        return player._color
+                        return player.get_color()
 
-                for object in self.__collectable_objects:
+                for item in list(self.__collectable_objects):
                     for player in self.__players:
-                        if player.rect.colliderect(object.rect):
-                            if isinstance(object, Weapon):
-                                player.update_weapon(object.get_type())
-                            elif isinstance(object, Buff):
-                                player.set_buff(object.get_type())
-                            self.__collectable_objects.remove(object)
+                        if player.rect.colliderect(item.rect):
+                            if isinstance(item, Weapon):
+                                player.update_weapon(item.get_type())
+                            elif isinstance(item, Buff):
+                                player.set_buff(item.get_type())
+                            self.__collectable_objects.remove(item)
+                            break
 
                 update_accumulator -= UPDATE_DT
 
@@ -198,7 +198,7 @@ class GameWindow:
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE or \
+            if (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE) or \
                     (event.type == pygame.JOYBUTTONDOWN and event.button == 7):
                 self.__game_state.current_window = WindowEnum.PAUSE_MENU
                 self.__running = False

@@ -2,6 +2,7 @@ import pygame
 import ctypes
 from pygame.locals import DOUBLEBUF, OPENGL, RESIZABLE
 
+from engine.common import get_resource_path
 from game.consts import SCREEN_HEIGHT, SCREEN_WIDTH
 from engine.joysticks_manager import JoysticksManager
 from menus.main_menu import MainMenu
@@ -22,7 +23,11 @@ pygame.joystick.init()
 pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=100)
 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), DOUBLEBUF | OPENGL | RESIZABLE)
-pygame.display.set_caption("Cubes, portals & weapons")
+pygame.display.set_caption("CubixAttack")
+
+icon = pygame.image.load(get_resource_path("src/_content/images/cube2.png")).convert_alpha()
+pygame.display.set_icon(icon)
+
 
 clock = pygame.time.Clock()
 
